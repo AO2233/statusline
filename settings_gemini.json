@@ -1,0 +1,47 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "artifactReviewPolicy": "agent-decides",
+  "enableTelemetry": false,
+  "model": "Gemini 3.1 Pro (High)",
+  "permissions": {
+    "allow": [
+      "command(where)",
+      "command(npm list)",
+      "command(Get-Content)",
+      "command(powershell)",
+      "command(Get-ChildItem)",
+      "command(Copy-Item)",
+      "command(git init;)",
+      "command(git branch)",
+      "command(git add)",
+      "command(git commit)",
+      "command(wsl)",
+      "command(mkdir)",
+      "command(mv)",
+      "command(cat)",
+      "command(winget)",
+      "command(ls)",
+      "command(which)",
+      "command(echo)",
+      "command(jq)",
+      "command(grep)",
+      "command(head)",
+      "command(cat)",
+      "command(tail)",
+      "command(codex)"
+    ]
+  },
+  "runningLightSpeed": "off",
+  "showFeedbackSurvey": false,
+  "statusLine": {
+    "type": "command",
+    "command": "/Users/ao/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true
+  },
+  "trustedWorkspaces": [
+    "C:\\Users\\ao",
+    "C:\\Users\\ao\\Desktop",
+    "C:\\Users\\ao\\dotfile",
+    "/Users/ao"
+  ]
+}
