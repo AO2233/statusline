@@ -106,7 +106,7 @@ def main():
     cw = data.get("context_window") or data.get("contextWindow") or {}
     
     raw_ctx_pct = float(cw.get("used_percentage") or cw.get("percentage") or 0)
-    size = float(cw.get("context_window_size") or cw.get("contextWindowSize") or 1000000)
+    size = float(cw.get("context_window_size") or cw.get("contextWindowSize") or 0)
     
     default_used = (raw_ctx_pct * size) / 100.0
     used = float(cw.get("used_tokens") or cw.get("usedTokens") or default_used)
