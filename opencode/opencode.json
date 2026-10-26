@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llama.cpp/Qwen3.8-27B",
+  "small_model": "llama.cpp/Qwen3.8-27B",
+  "provider": {
+    "llama.cpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen3.8-27B · llama.cpp",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1"
+      },
+      "models": {
+        "Qwen3.8-27B": {
+          "name": "Qwen3.8-27B · Local",
+          "limit": {
+            "context": 102400,
+            "output": 32768
+          }
+        }
+      }
+    }
+  }
+}

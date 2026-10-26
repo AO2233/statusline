@@ -1,0 +1,21 @@
+# Codex CLI (~/.codex/config.toml) - personal settings only.
+# Machine-generated sections (projects trust, marketplaces, plugins, mcp_servers, notify) are omitted.
+
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+service_tier = "fast"
+approvals_reviewer = "auto_review"
+
+[tui]
+status_line = ["model-with-reasoning", "current-dir", "five-hour-limit", "weekly-limit", "fast-mode", "task-progress", "approval-mode", "context-remaining", "used-tokens"]
+status_line_use_colors = true
+
+[windows]
+sandbox = "unelevated"
+
+[notice]
+hide_rate_limit_model_nudge = true
+
+[desktop]
+followUpQueueMode = "steer"
+conversationDetailMode = "STEPS_PROSE"
