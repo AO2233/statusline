@@ -3,7 +3,8 @@
   "statusLine": {
     "type": "command",
     "command": "'C:/Users/ao/my_env/Scripts/python.exe' 'C:/Users/ao/.claude/statusline.py'",
-    "padding": 0
+    "padding": 0,
+    "refreshInterval": 30
   },
   "enabledPlugins": {
     "swift-lsp@claude-plugins-official": true,
