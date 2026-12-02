@@ -14,6 +14,7 @@ gemini/    statusline.sh  -> ~/.gemini/antigravity-cli/statusline.sh
 ## Claude Code
 
 3-line status line: model/effort/mode + cwd · current message (time, requests, tools, cache hit, tokens, cost, lines) · context + cache TTL + total cost + 5h/7d limits.
+Optional 4th line: long-running jobs from the [`job` skill](https://github.com/AO2233/myskill) (`~/.claude/skills/job/job.py`), shown only when that skill is installed and a job is active.
 Python 3, no dependencies.
 
 Windows (PowerShell):

@@ -445,6 +445,18 @@ def usage_line(data: dict, st: dict) -> str:
     return SEP.join([context_group(data, st), " ".join(money)])
 
 
+def jobs_line() -> str:
+    """Long-running jobs from the job skill (systemd user units), one compact line."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("job", os.path.expanduser("~/.claude/skills/job/job.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.status_line()
+    except Exception:
+        return ""
+
+
 def main() -> None:
     try:
         data = json.load(sys.stdin)
@@ -454,7 +466,7 @@ def main() -> None:
         st = load_transcript_state(data)
     except Exception:  # transcript format changed: keep the stdin-only parts working
         st = {}
-    for line in (session_line(data, st), turn_line(data, st), usage_line(data, st)):
+    for line in (session_line(data, st), turn_line(data, st), usage_line(data, st), jobs_line()):
         if line:
             print(line)
 
