@@ -446,13 +446,12 @@ def usage_line(data: dict, st: dict) -> str:
 
 
 def jobs_line() -> str:
-    """Long-running jobs from the job skill (systemd user units), one compact line."""
+    """Long-running jobs from the job skill, one compact line ('' when nothing is going on)."""
     try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("job", os.path.expanduser("~/.claude/skills/job/job.py"))
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        return mod.status_line()
+        import subprocess
+        hook = os.path.expanduser("~/.claude/skills/job/bin/job-hook")
+        return subprocess.run(["python3", "-I", hook, "statusline"], capture_output=True, text=True,
+                              timeout=3).stdout.strip()
     except Exception:
         return ""
 
