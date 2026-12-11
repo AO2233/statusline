@@ -449,8 +449,8 @@ def jobs_line() -> str:
     """Long-running jobs from the job skill, one compact line ('' when nothing is going on)."""
     try:
         import subprocess
-        hook = os.path.expanduser("~/.claude/skills/job/bin/job-hook")
-        return subprocess.run(["python3", "-I", hook, "statusline"], capture_output=True, text=True,
+        job = os.path.expanduser("~/.local/bin/job")
+        return subprocess.run([job, "hook", "statusline"], capture_output=True, text=True,
                               timeout=3).stdout.strip()
     except Exception:
         return ""
